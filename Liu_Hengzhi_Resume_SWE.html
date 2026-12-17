@@ -10,9 +10,15 @@
     <style>
         :root {
             --text-dark: #111827;
-            --text-light: #4b5563;
+            --text-light: #111827;
             --accent: #2563eb;
             --border: #e5e7eb;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
         }
 
         body {
@@ -33,13 +39,15 @@
             margin: 0;
             font-size: 24px;
             font-weight: 700;
+            font-style: normal;
+            color: var(--text-dark);
             letter-spacing: -0.025em;
             text-transform: uppercase;
         }
 
         .contact {
             font-size: 11px;
-            color: var(--text-light);
+            color: var(--text-dark);
             margin-top: 8px;
         }
 
@@ -51,6 +59,7 @@
         h2 {
             font-size: 13px;
             font-weight: 600;
+            color: var(--text-dark);
             text-transform: uppercase;
             border-bottom: 2px solid var(--text-dark);
             padding-bottom: 3px;
@@ -78,7 +87,7 @@
             justify-content: space-between;
             align-items: baseline;
             font-style: italic;
-            color: var(--text-light);
+            color: var(--text-dark);
             font-size: 12px;
             margin-bottom: 3px;
         }
@@ -94,8 +103,8 @@
             margin-bottom: 3px;
         }
 
-        .skill-group {
-            margin-bottom: 6px;
+        .skills-list {
+            margin-top: 0;
             font-size: 12px;
         }
 
@@ -109,15 +118,48 @@
         }
 
         .highlight {
-            color: var(--accent);
+            color: var(--text-dark);
             font-weight: 600;
         }
 
+        #education .entry-sub {
+            font-style: normal;
+        }
+
+        .entry-header>span:last-child {
+            color: var(--text-dark);
+            font-style: normal;
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
+
         @media print {
+            html,
             body {
-                padding: 15px 35px;
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 0;
                 font-size: 11px;
                 line-height: 1.45;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            h1 {
+                display: block;
+                color: #111827 !important;
             }
 
             h2 {
@@ -125,8 +167,11 @@
                 margin-bottom: 6px;
             }
 
+
             .entry {
                 margin-bottom: 10px;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -135,63 +180,93 @@
 <body>
 
     <header>
-        <h1>Liu Hengzhi</h1>
+        <h1>LIU HENGZHI</h1>
         <div class="contact">
-            Email: Liuhengzhi53@foxmail.com | HP: +65 89422843 <br>
-            LinkedIn: www.linkedin.com/in/hengzhi-liu | GitHub: github.com/53NotFifty-three
+            Email: <a href="mailto:Liuhengzhi53@foxmail.com">Liuhengzhi53@foxmail.com</a> | HP: +65 89422843 <br>
+            LinkedIn: <a href="https://www.linkedin.com/in/hengzhi-liu">www.linkedin.com/in/hengzhi-liu</a> | GitHub: github.com/53NotFifty-three
         </div>
     </header>
 
     <!-- 1. EDUCATION -->
     <section id="education">
-        <h2>Education</h2>
+        <h2>• Education</h2>
 
         <div class="entry">
             <div class="entry-header">
                 <span>National University of Singapore</span>
-                <span>2026 – June 2029</span>
+                <span>Aug 2026 – Jun 2029</span>
             </div>
             <div class="entry-sub">
                 <span>Bachelor of Computing in Computer Science (Tuition Grant)</span>
             </div>
+            <ul>
+                <li>Special Programme in Undergraduate Research (SPUR).</li>
+            </ul>
         </div>
 
         <div class="entry">
             <div class="entry-header">
                 <span>Temasek Polytechnic, Singapore</span>
-                <span>2023 – 2026</span>
+                <span>Mar 2023 – Apr 2026</span>
             </div>
             <div class="entry-sub">
                 <span>Diploma in Biomedical Engineering with Merit</span>
             </div>
             <ul>
-                <li>Awarded Polytechnic Scholarship, Course Bronze Medalist, and Director’s List honors.</li>
+                <li>Awarded Polytechnic Scholarship, Course Bronze Medallist, and Director’s List honours.</li>
             </ul>
         </div>
     </section>
 
     <!-- 2. SKILLS -->
     <section id="skills">
-        <h2>Skills</h2>
-        <div class="skill-group">
-            <span class="skill-label">Programming Languages:</span>
-            Python, C++, C, SQL
-        </div>
-        <div class="skill-group">
-            <span class="skill-label">Systems & Software:</span>
-            Embedded Systems, Real-time Systems (FreeRTOS), LLM Agents, System Design Basics, Firmware Development
-        </div>
-        <div class="skill-group">
-            <span class="skill-label">Tools & Frameworks:</span>
-            Git/GitHub, Linux (basic), FastAPI, React, MySQL, CAD (Fusion 360, PTC Creo), Adobe Suite
-        </div>
+        <h2>• Skills</h2>
+        <ul class="skills-list">
+            <li><span class="skill-label">Programming Languages:</span> Python, C++, C, Java, Go, SQL</li>
+            <li><span class="skill-label">Systems & Software:</span> Embedded Systems, Real-time Systems (FreeRTOS), LLM Agents, Firmware Development</li>
+            <li><span class="skill-label">Tools & Frameworks:</span> React, MySQL, PostgreSQL, Git/GitHub, Linux, FastAPI, RESTful APIs</li>
+        </ul>
     </section>
 
     <!-- 3. TECHNICAL PROJECTS -->
     <section id="technical-projects">
-        <h2>Technical Projects</h2>
+        <h2>• Technical Projects</h2>
+        
+        <div class="entry">
+            <div class="entry-header">
+                <span>Mettle</span>
+                <span>Oct 2026</span>
+            </div>
+            <div class="entry-sub">
+                <span>Project Initiator &amp; Systems Researcher</span>
+                <span>Python, C, ARM64 Assembly, Benchmarking</span>
+            </div>
+            <ul>
+                <li>Built a supervised workflow connecting AI generation, review, native execution, testing, and benchmarking.</li>
+                <li>Evaluated 12 C and ARM64 proposals across three tasks without prescribed optimisation strategies.</li>
+                <li>Recorded source hashes, token usage, timing, correctness results, and benchmark measurements for every proposal.</li>
+            </ul>
+        </div>
+
 
         <!-- Project 1 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span>Minmin Hub</span>
+                <span>2026</span>
+            </div>
+            <div class="entry-sub">
+                <span>Independent Full-Stack Mobile Developer</span>
+                <span>Swift, SwiftUI, Supabase, PostgreSQL</span>
+            </div>
+            <ul>
+                <li>Built a native iOS community platform for Pikmin players using SwiftUI and Supabase.</li>
+                <li>Secured social and exchange workflows through PostgreSQL RLS, RPCs, and Edge Functions.</li>
+                <li>Achieved 14K impressions for Minmin Hub, demonstrating measurable audience reach.</li>
+            </ul>
+        </div>
+
+        <!-- Project 2 -->
         <div class="entry">
             <div class="entry-header">
                 <span>DTx Cognitive SaaS (ADHD Therapeutics)</span>
@@ -199,35 +274,18 @@
             </div>
             <div class="entry-sub">
                 <span>Full-Stack Developer</span>
-                <span>React, FastAPI, AWS Aurora, LLM Agents</span>
+                <span>React, FastAPI, PostgreSQL, LLM Agents</span>
             </div>
             <ul>
-                <li>Built a B2B clinical assessment platform that automatically adjusts test difficulty based on response severity.</li>
-                <li>Integrated React front-end interfaces with FastAPI backend services to establish clean real-time data flows.</li>
-                <li>Deployed an AI assistant via Gemini API to analyze telemetry and generate reports.</li>
-            </ul>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="entry">
-            <div class="entry-header">
-                <span>Smart Mahjong Play-Board</span>
-                <span>2026</span>
-            </div>
-            <div class="entry-sub">
-                <span>Independent Systems Developer</span>
-                <span>C++, ESP32, PCB Design, Embedded Firmware</span>
-            </div>
-            <ul>
-                <li>Built a smart play-board prototype by designing custom PCBs and integrating microcontrollers.</li>
-                <li>Implemented game interaction logic using C++ to capture real-time board states.</li>
+                <li>Built a B2B clinical assessment platform adapting test difficulty to response severity.</li>
+                <li>Integrated React interfaces with FastAPI services to establish reliable data flows.</li>
             </ul>
         </div>
     </section>
 
     <!-- 4. WORK EXPERIENCE -->
     <section id="work-experience">
-        <h2>Work Experience</h2>
+        <h2>• Work Experience</h2>
 
         <div class="entry">
             <div class="entry-header">
@@ -241,9 +299,9 @@
             </div>
 
             <ul>
-                <li>Ensured high test consistency by strictly executing standardized experimental procedures.</li>
-                <li>Maintained routine laboratory equipment calibration to secure precise physical measurement data.</li>
-                <li>Guaranteed research repeatability by establishing structured records for all testing workflows.</li>
+                <li>Maintained reliable datasets by validating instruments and executing standardised testing procedures.</li>
+                <li>Improved testing traceability by maintaining structured digital records and validation results.</li>
+                <li>Supported engineering decisions by translating experimental sensor data into clear technical summaries.</li>
             </ul>
         </div>
     </section>
@@ -252,15 +310,15 @@
 
     <!-- 9. CO-CURRICULAR ACTIVITIES -->
     <section id="cocurricular-activities">
-        <h2>Co-Curricular Activities</h2>
+        <h2>• Co-Curricular Activities</h2>
 
         <div class="entry">
             <div class="entry-header">
-                <span>WorldSkills Singapore (Additive Manufacturing)</span>
+                <span>WorldSkills Singapore (Additive Manufacturing, School Selection Round)</span>
                 <span>2024</span>
             </div>
             <ul>
-                <li>Won 1st Place (TP Selection Round) by modeling and optimizing 3D printable products.</li>
+                <li>Won 1st Place (School Selection Round) by modelling and optimising 3D printable products.</li>
             </ul>
         </div>
 

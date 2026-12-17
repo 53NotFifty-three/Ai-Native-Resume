@@ -1,6 +1,7 @@
 {
   "candidate": {
     "name": "Liu Hengzhi",
+    "name_zh": "刘恒志",
     "contact": {
       "email": "Liuhengzhi53@foxmail.com",
       "phone": "+65 89422843",
@@ -12,20 +13,22 @@
     {
       "institution": "National University of Singapore",
       "location": "Singapore",
-      "period": "2026 – June 2029",
+      "period": "Aug 2026 – Jun 2029",
       "degree": "Bachelor of Computing in Computer Science",
       "tuition_grant": true,
-      "details": []
+      "details": [
+        "Special Programme in Undergraduate Research (SPUR)"
+      ]
     },
     {
       "institution": "Temasek Polytechnic",
       "location": "Singapore",
-      "period": "2023 – 2026",
+      "period": "Mar 2023 – Apr 2026",
       "degree": "Diploma in Biomedical Engineering with Merit",
       "gpa": "3.91/4.00",
       "honors": [
         "Polytechnic Scholarship (Engineering)",
-        "Course Bronze Medalist",
+        "Course Bronze Medallist",
         "Director’s List"
       ],
       "focus": [
@@ -37,8 +40,18 @@
   ],
   "skills_inventory": {
     "programming_languages": {
-      "proficient": ["Python", "C++", "C"],
-      "familiar": ["SQL", "MySQL", "Swift"]
+      "proficient": [
+        "Python",
+        "C++",
+        "C"
+      ],
+      "familiar": [
+        "Java",
+        "Go",
+        "TypeScript",
+        "SQL",
+        "Swift"
+      ]
     },
     "systems_and_architecture": [
       "Embedded Systems",
@@ -52,10 +65,14 @@
       "Git/GitHub",
       "Linux",
       "FastAPI",
-      "React",
-      "MySQL",
-      "AWS (Aurora/IAM)",
       "RESTful APIs",
+      "React",
+      "React Native",
+      "Expo",
+      "SwiftUI",
+      "Supabase",
+      "MySQL",
+      "PostgreSQL",
       "CAD (Fusion 360, PTC Creo)",
       "Adobe Suite",
       "PCB Design"
@@ -63,25 +80,128 @@
   },
   "technical_projects": [
     {
+      "name": "Mettle",
+      "period": "Oct 2026",
+      "role": "Project Initiator & Systems Researcher",
+      "tech_stack": [
+        "Python",
+        "C",
+        "ARM64 Assembly",
+        "NEON SIMD",
+        "Clang/LLVM",
+        "macOS Mach-O",
+        "Codex CLI",
+        "Correctness Testing",
+        "Performance Benchmarking"
+      ],
+      "verified_features": [
+        "Built a supervised workflow connecting Codex CLI generation, review, native execution, correctness checks, performance feedback, and separate final evaluation.",
+        "Evaluated conditional summation, equality counting, and unsigned maximum across 12 C and ARM64 assembly proposals without prescribed optimisation strategies.",
+        "Recorded generated code, source hashes, model token usage, generation time, correctness results, and benchmark measurements.",
+        "Applied process restrictions, timeouts, and resource limits to reviewed native candidates; this is not complete isolation for arbitrary untrusted code.",
+        "Built a synthetic file-analysis application to measure kernel-level improvements against application-level performance.",
+        "Equality-counting candidates reached approximately 1.43× kernel speedup over the fixed tuned control on tested workloads.",
+        "Generated implementations reached approximately 1.27× resident-computation speedup but only approximately 1.02–1.04× full-pipeline speedup in the synthetic application.",
+        "Assembly generation used approximately 51% more output tokens and 54% more generation time than C generation in the 12-proposal trial.",
+        "Authored a 16-byte ARM64 program, packaged it as a macOS executable without compiling or assembling application instructions, and verified the expected result.",
+        "Validated a small randomly initialised xLSTM backend on CPU and Apple Metal; no pretrained byte model evaluation, training, or fine-tuning was performed."
+      ],
+      "variants": {
+        "SWE": [
+          "Built a supervised workflow connecting AI generation, review, native execution, testing, and benchmarking.",
+          "Evaluated 12 C and ARM64 proposals across three tasks without prescribed optimisation strategies.",
+          "Recorded source hashes, token usage, timing, correctness results, and benchmark measurements for every proposal."
+        ],
+        "AI_Infra": [
+          "Designed a supervised AI optimisation loop with separate screening and final evaluations.",
+          "Evaluated 12 C and ARM64 proposals across three tasks without prescribed optimisation strategies.",
+          "Measured 1.43× equality-counting kernel gains, while application profiling showed 1.02–1.04× pipeline gains."
+        ],
+        "Embedded_HealthTech": [
+          "Authored a 16-byte ARM64 program, packaged it as a macOS executable, and verified output.",
+          "Evaluated C and ARM64 candidates with correctness gates, resource limits, and benchmark feedback.",
+          "Measured 1.43× equality-counting kernel gains against a fixed tuned control on tested workloads."
+        ]
+      },
+      "limitations": [
+        "Results are from one Apple Silicon machine and finite synthetic workloads.",
+        "Mettle is a personal research prototype, not a deployed product.",
+        "Direct machine-code execution was demonstrated, but superior generation efficiency or runtime performance from direct binary output was not established."
+      ]
+    },
+    {
+      "name": "Minmin Hub",
+      "period": "2026",
+      "role": "Independent Full-Stack Mobile Developer",
+      "tech_stack": [
+        "Swift",
+        "SwiftUI",
+        "Supabase",
+        "PostgreSQL",
+        "RLS",
+        "RPC",
+        "Edge Functions",
+        "Core Motion",
+        "Core Location",
+        "UserNotifications",
+        "ActivityKit",
+        "WidgetKit"
+      ],
+      "verified_features": [
+        "Five-language localisation across Simplified Chinese, Traditional Chinese, English, Japanese, and Korean",
+        "Supabase authentication, storage, PostgreSQL database, RLS policies, RPC functions, and Edge Functions",
+        "Community posts, comments, likes, reports, blocking, moderation queues, and operational announcements",
+        "Postcard collections and two-party exchanges with conditional friend-code disclosure and completion confirmation",
+        "Native SwiftUI interface with Observation-based state management",
+        "Core Motion pedometer, Core Location speed tracking, local notifications, and Live Activities",
+        "Minmin Hub achieved 14K impressions."
+      ],
+      "variants": {
+        "SWE": [
+          "Built a native iOS community platform for Pikmin players using SwiftUI and Supabase.",
+          "Secured social and exchange workflows through PostgreSQL RLS, RPCs, and Edge Functions."
+        ],
+        "AI_Infra": [
+          "Built a native iOS community platform for Pikmin players using SwiftUI and Supabase.",
+          "Enforced community data boundaries using PostgreSQL RLS, RPCs, and Edge Functions.",
+          "Integrated scheduled notifications, permission-aware location subscriptions, and native activity updates."
+        ],
+        "Backend": [
+          "Secured social and exchange workflows through PostgreSQL RLS, RPCs, and Edge Functions.",
+          "Implemented authenticated media, moderation, reporting, and account-deletion workflows with Supabase.",
+          "Protected friend codes through conditional disclosure and two-party exchange confirmation."
+        ],
+        "Embedded_HealthTech": [
+          "Managed live location subscriptions through permission-aware activation and automatic teardown.",
+          "Built a native iOS community platform for Pikmin players using SwiftUI."
+        ]
+      }
+    },
+    {
       "name": "DTx Cognitive SaaS (ADHD Therapeutics)",
       "period": "2026",
       "role": "Full-Stack Developer",
-      "tech_stack": ["React", "FastAPI", "AWS Aurora", "LLM Agents", "Gemini API"],
+      "tech_stack": [
+        "React",
+        "FastAPI",
+        "PostgreSQL",
+        "LLM Agents"
+      ],
       "variants": {
         "SWE": [
           "Built a B2B clinical assessment platform that automatically adjusts test difficulty based on response severity.",
           "Integrated React front-end interfaces with FastAPI backend services to establish clean real-time data flows.",
-          "Deployed an AI assistant using the Gemini API to analyze patient cognitive telemetry and generate structured reports."
+          "Deployed an AI assistant to analyse patient cognitive telemetry and generate structured reports."
         ],
         "AI_Infra": [
           "Ensured clinical ADHD assessment precision by building a B2B SaaS platform featuring adaptive pacing calibrated to patient severity.",
-          "Reduced data upload lag by implementing local telemetry batching and securing connections via AWS token authentication.",
-          "Built an autonomous AI Copilot Agent via Gemini API that automatically processes patient behaviors and caches multilingual reports to avoid API rate limits."
+          "Reduced data upload lag through local telemetry batching and token-based authentication.",
+          "Built an autonomous AI Copilot that processes patient behaviours and caches multilingual reports."
         ],
         "Backend": [
-          "Ensured secure clinical ADHD assessment by implementing AWS token authentication for a B2B clinical SaaS platform.",
-          "Optimized database connection performance by implementing local telemetry batching and tuning AWS Aurora connection overhead.",
-          "Accelerated diagnostic report generation by designing a FastAPI backend that integrates Gemini API and caches reports locally."
+          "Ensured secure clinical ADHD assessment by implementing token-based authentication for a B2B clinical SaaS platform.",
+          "Optimised database connection performance through local telemetry batching and PostgreSQL connection tuning.",
+          "Accelerated diagnostic report generation through FastAPI services and local report caching."
         ]
       }
     },
@@ -89,7 +209,13 @@
       "name": "Smart Mahjong Play-Board",
       "period": "2026",
       "role": "Independent Systems Developer",
-      "tech_stack": ["C++", "ESP32", "PCB Design", "Embedded Firmware", "Serial Protocols"],
+      "tech_stack": [
+        "C++",
+        "ESP32",
+        "PCB Design",
+        "Embedded Firmware",
+        "Serial Protocols"
+      ],
       "variants": {
         "SWE": [
           "Built a smart gaming board prototype from scratch by designing custom circuits (PCBs) and integrating microcontrollers.",
@@ -97,11 +223,15 @@
         ],
         "AI_Infra": [
           "Developed ESP32-based smart play-board hardware with custom PCB integration.",
-          "Achieved lag-free, real-time physical-to-digital state updates by writing optimized ESP32 C++ firmware."
+          "Enabled low-latency physical-to-digital state updates through optimised ESP32 C++ firmware."
         ],
         "Backend": [
           "Built an ESP32-based smart play-board featuring custom PCB integration.",
-          "Established low-latency hardware-software communication by designing customized serial protocols in embedded firmware."
+          "Established low-latency hardware-software communication by designing customised serial protocols in embedded firmware."
+        ],
+        "Embedded_HealthTech": [
+          "Developed ESP32-based smart play-board hardware with custom PCB and microcontroller integration.",
+          "Established low-latency hardware-software communication through customised serial protocols in embedded firmware."
         ]
       }
     }
@@ -114,24 +244,24 @@
       "location": "Singapore",
       "active_bullets": {
         "SWE": [
-          "Ensured high test consistency by strictly executing standardized experimental procedures.",
-          "Maintained laboratory equipment calibration to secure precise measurement data.",
-          "Guaranteed research repeatability by establishing structured records for all testing workflows."
+          "Maintained reliable datasets by validating instruments and executing standardised testing procedures.",
+          "Improved testing traceability by maintaining structured digital records and validation results.",
+          "Supported engineering decisions by translating experimental sensor data into clear technical summaries."
         ],
         "AI_Infra": [
-          "Generated high-quality experimental datasets for biomedical research by setting up microscale testing workflows.",
+          "Generated high-quality experimental datasets through structured testing workflows for engineering decisions.",
           "Ensured data integrity across all testing pipelines by performing comprehensive validation checks on hardware instruments.",
           "Improved data traceability by establishing structured digital documentation standards for all experimental records."
         ],
         "Backend": [
-          "Generated clean research datasets by executing microscale biological testing procedures.",
+          "Generated clean research datasets through structured testing and validation workflows.",
           "Ensured source data accuracy by executing routine validation tests on laboratory instruments.",
           "Enhanced data auditability by setting up structured digital documentation guidelines."
         ]
       },
       "raw_archived_bullets": [
         "Guided project decision-making by converting complex experimental sensor data into clear, actionable reports.",
-        "Maintained continuous lab operations by optimizing the allocation of shared equipment resources.",
+        "Maintained continuous lab operations by optimising the allocation of shared equipment resources.",
         "Supported research direction by translating complex data records into clear summaries for team reviews.",
         "Avoided inventory delays by monitoring lab stock levels and coordinating vendor orders."
       ]
@@ -139,10 +269,10 @@
   ],
   "competitions_and_activities": [
     {
-      "title": "WorldSkills Singapore (Additive Manufacturing)",
+      "title": "WorldSkills Singapore (Additive Manufacturing, School Selection Round)",
       "period": "2024",
-      "award": "1st Place (TP Selection Round / 校内选拔)",
-      "details": "Demonstrated advanced CAD modeling, additive manufacturing optimization, and engineering precision design."
+      "award": "1st Place (School Selection Round)",
+      "details": "Demonstrated advanced CAD modelling, additive manufacturing optimisation, and engineering precision design."
     },
     {
       "title": "Electronic Design & Robotics Competitions",
@@ -151,8 +281,18 @@
     }
   ],
   "leadership_and_additional_info": {
-    "programs": ["Temasek LEAD & ENGenius Excellence Programs alumnus"],
-    "languages": ["English (Professional)", "Mandarin (Native)"],
-    "interests": ["Distributed Systems", "AI Infrastructure", "Embedded Systems", "Scientific Computing"]
+    "programs": [
+      "Temasek LEAD & ENGenius Excellence Programs alumnus"
+    ],
+    "languages": [
+      "English (Professional)",
+      "Mandarin (Native)"
+    ],
+    "interests": [
+      "Distributed Systems",
+      "AI Infrastructure",
+      "Embedded Systems",
+      "Scientific Computing"
+    ]
   }
 }

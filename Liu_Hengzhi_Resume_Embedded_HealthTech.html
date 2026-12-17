@@ -10,9 +10,15 @@
     <style>
         :root {
             --text-dark: #111827;
-            --text-light: #4b5563;
+            --text-light: #111827;
             --accent: #2563eb;
             --border: #e5e7eb;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
         }
 
         body {
@@ -33,13 +39,15 @@
             margin: 0;
             font-size: 24px;
             font-weight: 700;
+            font-style: normal;
+            color: var(--text-dark);
             letter-spacing: -0.025em;
             text-transform: uppercase;
         }
 
         .contact {
             font-size: 11px;
-            color: var(--text-light);
+            color: var(--text-dark);
             margin-top: 8px;
         }
 
@@ -51,6 +59,7 @@
         h2 {
             font-size: 13px;
             font-weight: 600;
+            color: var(--text-dark);
             text-transform: uppercase;
             border-bottom: 2px solid var(--text-dark);
             padding-bottom: 3px;
@@ -78,7 +87,7 @@
             justify-content: space-between;
             align-items: baseline;
             font-style: italic;
-            color: var(--text-light);
+            color: var(--text-dark);
             font-size: 12px;
             margin-bottom: 3px;
         }
@@ -94,8 +103,8 @@
             margin-bottom: 3px;
         }
 
-        .skill-group {
-            margin-bottom: 6px;
+        .skills-list {
+            margin-top: 0;
             font-size: 12px;
         }
 
@@ -109,15 +118,48 @@
         }
 
         .highlight {
-            color: var(--accent);
+            color: var(--text-dark);
             font-weight: 600;
         }
 
+        #education .entry-sub {
+            font-style: normal;
+        }
+
+        .entry-header>span:last-child {
+            color: var(--text-dark);
+            font-style: normal;
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
+
         @media print {
+            html,
             body {
-                padding: 15px 35px;
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 0;
                 font-size: 11px;
                 line-height: 1.45;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            h1 {
+                display: block;
+                color: #111827 !important;
             }
 
             h2 {
@@ -125,8 +167,11 @@
                 margin-bottom: 6px;
             }
 
+
             .entry {
                 margin-bottom: 10px;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -135,63 +180,76 @@
 <body>
 
     <header>
-        <h1>Liu Hengzhi</h1>
+        <h1>LIU HENGZHI</h1>
         <div class="contact">
-            Email: Liuhengzhi53@foxmail.com | HP: +65 89422843 <br>
-            LinkedIn: www.linkedin.com/in/hengzhi-liu | GitHub: github.com/53NotFifty-three
+            Email: <a href="mailto:Liuhengzhi53@foxmail.com">Liuhengzhi53@foxmail.com</a> | HP: +65 89422843 <br>
+            LinkedIn: <a href="https://www.linkedin.com/in/hengzhi-liu">www.linkedin.com/in/hengzhi-liu</a> | GitHub: github.com/53NotFifty-three
         </div>
     </header>
 
     <!-- 1. EDUCATION -->
     <section id="education">
-        <h2>Education</h2>
+        <h2>• Education</h2>
 
         <div class="entry">
             <div class="entry-header">
                 <span>National University of Singapore</span>
-                <span>2026 – June 2029</span>
+                <span>Aug 2026 – Jun 2029</span>
             </div>
             <div class="entry-sub">
                 <span>Bachelor of Computing in Computer Science (Tuition Grant)</span>
             </div>
+            <ul>
+                <li>Special Programme in Undergraduate Research (SPUR).</li>
+            </ul>
         </div>
 
         <div class="entry">
             <div class="entry-header">
                 <span>Temasek Polytechnic, Singapore</span>
-                <span>2023 – 2026</span>
+                <span>Mar 2023 – Apr 2026</span>
             </div>
             <div class="entry-sub">
                 <span>Diploma in Biomedical Engineering with Merit</span>
             </div>
             <ul>
-                <li>Awarded Polytechnic Scholarship, Course Bronze Medalist, and Director’s List honors.</li>
+                <li>Awarded Polytechnic Scholarship, Course Bronze Medallist, and Director’s List honours.</li>
             </ul>
         </div>
     </section>
 
     <!-- 2. SKILLS -->
     <section id="skills">
-        <h2>Skills</h2>
-        <div class="skill-group">
-            <span class="skill-label">Programming Languages:</span>
-            C++, C, Python, SQL
-        </div>
-        <div class="skill-group">
-            <span class="skill-label">Embedded & Hardware Engineering:</span>
-            Embedded Systems, Real-time Systems (FreeRTOS), ESP32, Firmware Development, PCB Design, Hardware-Software Co-Design
-        </div>
-        <div class="skill-group">
-            <span class="skill-label">Tools & Utilities:</span>
-            CAD (Fusion 360, PTC Creo), Git/GitHub, Linux, FastAPI, MySQL, RESTful APIs, Adobe Suite
-        </div>
+        <h2>• Skills</h2>
+        <ul class="skills-list">
+            <li><span class="skill-label">Programming Languages:</span> C++, C, Python, Java, Go, SQL</li>
+            <li><span class="skill-label">Embedded & Hardware:</span> Embedded Systems, FreeRTOS, ESP32, Firmware Development, PCB Design</li>
+            <li><span class="skill-label">Tools & Utilities:</span> React, CAD, Fusion 360, Git/GitHub, Linux, FastAPI</li>
+        </ul>
     </section>
 
     <!-- 3. TECHNICAL PROJECTS -->
     <section id="technical-projects">
-        <h2>Technical Projects</h2>
+        <h2>• Technical Projects</h2>
+        
+        <div class="entry">
+            <div class="entry-header">
+                <span>Mettle</span>
+                <span>Oct 2026</span>
+            </div>
+            <div class="entry-sub">
+                <span>Project Initiator &amp; Systems Researcher</span>
+                <span>Python, C, ARM64 Assembly, Benchmarking</span>
+            </div>
+            <ul>
+                <li>Authored a 16-byte ARM64 program, packaged it as a macOS executable, and verified output.</li>
+                <li>Evaluated C and ARM64 candidates with correctness gates, resource limits, and benchmark feedback.</li>
+                <li>Measured 1.43× equality-counting kernel gains against a fixed tuned control on tested workloads.</li>
+            </ul>
+        </div>
 
-        <!-- Project 1: Smart Mahjong Play-Board (Prioritized for Embedded Focus) -->
+
+        <!-- Project 1: Smart Mahjong Play-Board -->
         <div class="entry">
             <div class="entry-header">
                 <span>Smart Mahjong Play-Board</span>
@@ -199,11 +257,11 @@
             </div>
             <div class="entry-sub">
                 <span>Independent Systems Developer</span>
-                <span>C++, ESP32, PCB Design, Embedded Firmware, Serial Protocols</span>
+                <span>C++, ESP32, PCB Design, Embedded Firmware</span>
             </div>
             <ul>
-                <li>Developed ESP32-based smart play-board hardware featuring custom PCB circuit integration.</li>
-                <li>Established low-latency hardware-software communication by designing customized serial protocols in embedded firmware.</li>
+                <li>Developed ESP32-based smart play-board hardware with custom PCB and microcontroller integration.</li>
+                <li>Established low-latency hardware-software communication through customised serial protocols in embedded firmware.</li>
             </ul>
         </div>
 
@@ -215,18 +273,18 @@
             </div>
             <div class="entry-sub">
                 <span>Full-Stack Developer</span>
-                <span>React, FastAPI, AWS Aurora, LLM Agents</span>
+                <span>React, FastAPI, PostgreSQL, LLM Agents</span>
             </div>
             <ul>
                 <li>Built a clinical ADHD SaaS platform featuring adaptive test pacing calibrated to severity.</li>
-                <li>Reduced data latency by implementing local telemetry batching with AWS token authentication.</li>
+                <li>Reduced data latency through local telemetry batching and token-based authentication.</li>
             </ul>
         </div>
     </section>
 
     <!-- 4. WORK EXPERIENCE -->
     <section id="work-experience">
-        <h2>Work Experience</h2>
+        <h2>• Work Experience</h2>
 
         <div class="entry">
             <div class="entry-header">
@@ -240,7 +298,7 @@
             </div>
 
             <ul>
-                <li>Generated high-quality experimental datasets for biomedical research by setting up microscale testing workflows.</li>
+                <li>Generated high-quality experimental datasets through structured testing workflows for engineering decisions.</li>
                 <li>Ensured data integrity across all testing pipelines by performing comprehensive validation checks on hardware instruments.</li>
                 <li>Improved data traceability by establishing structured digital documentation standards for all experimental records.</li>
             </ul>
@@ -249,15 +307,15 @@
 
     <!-- 5. CO-CURRICULAR ACTIVITIES -->
     <section id="cocurricular-activities">
-        <h2>Co-Curricular Activities</h2>
+        <h2>• Co-Curricular Activities</h2>
 
         <div class="entry">
             <div class="entry-header">
-                <span>WorldSkills Singapore (Additive Manufacturing)</span>
+                <span>WorldSkills Singapore (Additive Manufacturing, School Selection Round)</span>
                 <span>2024</span>
             </div>
             <ul>
-                <li>Won 1st Place (TP Selection Round), demonstrating advanced CAD modeling and precision design.</li>
+                <li>Won 1st Place (School Selection Round), demonstrating advanced CAD modelling and precision design.</li>
             </ul>
         </div>
 

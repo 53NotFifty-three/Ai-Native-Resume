@@ -7,6 +7,12 @@ description: Assist in analyzing target job positions, performing pre-edit evalu
 
 This skill governs how the agent analyzes target position requirements, performs pre-edit evaluations, and tailors candidate experience for specific target applications.
 
+## Output Scope
+
+* Modify only the HTML resume files and the candidate profile database unless the user explicitly requests another artifact.
+* Do not generate, regenerate, edit, or replace PDF resumes. The user handles PDF export independently.
+* After HTML changes, validate source consistency and print CSS without creating a PDF.
+
 ---
 
 ## 1. Job Targeting & Pre-Edit Analysis Workflow

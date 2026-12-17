@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>个人简历 - 刘恒志</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-dark: #000000;
+            --text-light: #000000;
+            --accent: #2563eb;
+            --border: #e5e7eb;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            font-style: normal;
+            color: var(--text-dark);
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+        }
+
+        .contact {
+            font-size: 11px;
+            color: var(--text-dark);
+            margin-top: 8px;
+        }
+
+        .contact a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        h2 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--text-dark);
+            padding-bottom: 3px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        .entry {
+            margin-bottom: 12px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .entry-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-style: italic;
+            color: var(--text-dark);
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        ul {
+            margin: 3px 0 0 0;
+            padding-left: 20px;
+            font-size: 12px;
+            color: var(--text-dark);
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        .skills-list {
+            margin-top: 0;
+            font-size: 12px;
+        }
+
+        .skill-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        #education .entry-sub {
+            font-style: normal;
+        }
+
+        .entry-header>span:last-child {
+            color: var(--text-dark);
+            font-style: normal;
+            font-weight: 600;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
+
+        @media print {
+            html,
+            body {
+                width: auto;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                font-size: 11px;
+                line-height: 1.45;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            h1 {
+                display: block;
+                color: #111827 !important;
+            }
+
+            h2 {
+                margin-top: 14px;
+                margin-bottom: 6px;
+            }
+
+
+            .entry {
+                margin-bottom: 10px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>刘恒志</h1>
+        <div class="contact">
+            邮箱： <a href="mailto:Liuhengzhi53@foxmail.com">Liuhengzhi53@foxmail.com</a> | 电话： +65 89422843 <br>
+            领英：<a href="https://www.linkedin.com/in/hengzhi-liu">www.linkedin.com/in/hengzhi-liu</a> | GitHub: github.com/53NotFifty-three
+        </div>
+    </header>
+
+    <!-- 1. EDUCATION -->
+    <section id="education">
+        <h2>• 教育背景</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span>新加坡国立大学</span>
+                <span>2026年8月 – 2029年6月</span>
+            </div>
+            <div class="entry-sub">
+                <span>计算机科学专业 · 计算机学士</span>
+            </div>
+            <ul>
+                <li>本科生特别科研计划（SPUR）</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span>新加坡淡马锡理工学院</span>
+                <span>2023年3月 – 2026年4月</span>
+            </div>
+            <div class="entry-sub">
+                <span>生物医学工程文凭（优异成绩）</span>
+            </div>
+            <ul>
+                <li>获理工学院奖学金、专业铜牌奖及院长荣誉榜表彰</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 2. SKILLS -->
+    <section id="skills">
+        <h2>• 专业技能</h2>
+
+        <ul class="skills-list">
+            <li><span class="skill-label">编程语言：</span> Python, C++, C, Java, Go, SQL</li>
+            <li><span class="skill-label">系统与 AI 基础设施：</span> 大语言模型智能体、嵌入式系统、实时系统（FreeRTOS）</li>
+            <li><span class="skill-label">工具与框架：</span> React, MySQL, PostgreSQL, Git/GitHub, Linux, FastAPI, RESTful APIs</li>
+        </ul>
+    </section>
+
+    <!-- 3. TECHNICAL PROJECTS -->
+    <section id="technical-projects">
+        <h2>• 技术项目</h2>
+        
+        <div class="entry">
+            <div class="entry-header">
+                <span>Mettle</span>
+                <span>2026年10月</span>
+            </div>
+            <div class="entry-sub">
+                <span>项目发起人兼系统研究者</span>
+                <span>Python、C、ARM64 汇编、性能基准测试</span>
+            </div>
+            <ul>
+                <li>设计人工监督的 AI 优化流程，涵盖代码审查、测试、性能反馈及最终评估</li>
+                <li>在不预设优化策略的条件下，针对三项任务评估 12 个 C 与 ARM64 实现方案</li>
+                <li>相等值计数内核实现 1.43 倍加速，应用性能分析显示整体流程加速为 1.02–1.04 倍</li>
+            </ul>
+        </div>
+
+
+        <!-- Project 1 -->
+        <div class="entry">
+            <div class="entry-header">
+                <span>Minmin Hub</span>
+                <span>2026</span>
+            </div>
+            <div class="entry-sub">
+                <span>独立移动应用全栈开发者</span>
+                <span>Swift, SwiftUI, Supabase, PostgreSQL</span>
+            </div>
+            <ul>
+                <li>使用 SwiftUI 与 Supabase，为皮克敏（Pikmin）玩家开发原生 iOS 社区平台</li>
+                <li>通过 PostgreSQL 行级安全（RLS）、RPC 及边缘函数，保障社交与交换流程的安全</li>
+                <li>Minmin Hub 获得 1.4 万次曝光，实现可量化的受众触达</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 4. WORK EXPERIENCE -->
+    <section id="work-experience">
+        <h2>• 实习经历</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span>新加坡国立大学（iHealthtech）</span>
+                <span>2025年3月 – 2025年7月</span>
+            </div>
+
+            <div class="entry-sub">
+                <span>研究助理实习生</span>
+                <span>新加坡</span>
+            </div>
+
+            <ul>
+                <li>通过结构化测试流程生成高质量实验数据集，为工程决策提供依据</li>
+                <li>对硬件仪器开展全面验证，保障各测试流程的数据完整性</li>
+                <li>建立统一的实验记录数字化规范，提升数据可追溯性</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 5. CO-CURRICULAR ACTIVITIES -->
+    <section id="cocurricular-activities">
+        <h2>• 竞赛与课外活动</h2>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span>新加坡世界技能大赛（增材制造项目 · 校内选拔赛）</span>
+                <span>2024</span>
+            </div>
+            <ul>
+                <li>获校内选拔赛第一名，展现 CAD 建模与精密设计能力</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span>电子设计与机器人竞赛</span>
+                <span>2024</span>
+            </div>
+            <ul>
+                <li>为机器人竞赛开发嵌入式逻辑系统与实时控制算法</li>
+            </ul>
+        </div>
+    </section>
+
+</body>
+
+</html>
